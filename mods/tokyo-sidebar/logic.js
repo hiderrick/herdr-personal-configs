@@ -1,7 +1,10 @@
 // Pure rules behind the sidebar, kept free of Herdr calls so they can be tested.
 
 // A terminal title that only repeats the address, the program or a path says nothing.
-export function agentName(a) {
+// A tab someone renamed (Cmd+R, tab.rename) keeps that name over the agent's own title.
+export function agentName(a, tabNamed = false) {
+  if (a.pane_name) return a.pane_name;
+  if (tabNamed && a.tab_name) return a.tab_name;
   const title = (a.title ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}~/]+/u, "").trim();
   const telling = title && title !== a.address && title !== a.program?.name && !/^[~/]/.test(title);
   return a.pane_name || (telling ? title : a.tab_name || a.address);
@@ -27,7 +30,8 @@ export function worktreeParents(spaces, repos) {
   for (const s of spaces) {
     const r = repos.get(s.id);
     const main = r && mainOf.get(r.common);
-    if (main && main !== s.id) parent.set(s.id, main);
+    // Only linked worktrees nest; another space in the main checkout stays a top-level space.
+    if (main && r.common !== `${r.top}/.git`) parent.set(s.id, main);
   }
   return parent;
 }

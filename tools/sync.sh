@@ -5,7 +5,7 @@
 set -euo pipefail
 home=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
 repo=$(cd "$(dirname "$0")/.." && pwd)
-mods=(tokyo-sidebar tokyo-queue tokyo-next-step tokyo-picker tokyo-toast)
+mods=(tokyo-sidebar tokyo-queue tokyo-next-step tokyo-picker tokyo-toast cycle-all my-changes)
 
 mkdir -p "$repo/layouts" "$repo/mods" "$repo/tests"
 jq '.background = {"image": "layouts/tokyo-glass.jpg", "fit": "cover"}

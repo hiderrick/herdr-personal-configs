@@ -147,7 +147,7 @@
                           "id": "changes",
                           "type": "block",
                           "content": {
-                            "mod": "changes"
+                            "mod": "my-changes"
                           }
                         }
                       ],
@@ -187,6 +187,16 @@
                   },
                   "size": {
                     "px": 440
+                  }
+                },
+                {
+                  "id": "cycle-all",
+                  "type": "block",
+                  "content": {
+                    "mod": "cycle-all"
+                  },
+                  "size": {
+                    "px": 0
                   }
                 }
               ],

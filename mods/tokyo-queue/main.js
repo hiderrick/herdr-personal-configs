@@ -38,6 +38,8 @@ const clean = (s) => (s ?? "").replace(/^[^\p{L}\p{N}\p{Ps}\p{Pi}~/]+/u, "").tri
 
 // Agent title, or the tab name when the title is only the address or program name.
 function nameOf(a) {
+  // A tab someone renamed (Cmd+R, tab.rename) keeps that name over the agent's own title.
+  if (!a.pane_name && a.tab_name && spaces().some((s) => s.tabs.some((t) => t.id === a.tab && t.named))) return a.tab_name;
   const title = clean(a.title);
   const telling = title && title !== a.address && title !== a.program?.name && !/^[~/]/.test(title);
   return a.pane_name ?? (telling ? title : a.tab_name || a.app || a.address);
