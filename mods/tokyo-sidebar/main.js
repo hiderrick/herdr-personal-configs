@@ -165,7 +165,7 @@ export default class TokyoSidebar extends View {
         .when(!lit, (e) => e.hover((h) => h.bg(t.hover)))
         .on_click(() => run("pane.focus", { pane: a.pane }))
         .child(programIcon(a.program, 16, t))
-        .child(div().flex_1().min_w(0).truncate().text_size(13).text_color(a.status === "idle" && !lit ? t.muted : t.foreground).tooltip(agentName(a)).child(agentName(a)))
+        .child(div().flex_1().min_w(0).truncate().text_size(13).text_color(a.status === "idle" && !lit ? t.muted : t.foreground).tooltip(agentName(a, tab.named)).child(agentName(a, tab.named)))
         .when(Boolean(since), (e) => e.child(div().flex_none().text_size(11).text_color(t.dim).child(shortDuration(now - since))))
         .child(statusMark(t, a.status));
     }
