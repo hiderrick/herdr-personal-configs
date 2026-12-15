@@ -3,6 +3,8 @@
     "cmd-p": "mod.open:tokyo-picker",
     "cmd-i": "tokyo-queue.next",
     "cmd-shift-i": "tokyo-queue.back",
-    "cmd-shift-f": "tokyo-queue.focus"
+    "cmd-shift-f": "tokyo-queue.focus",
+    "cmd-]": "cycle-all.next",
+    "cmd-[": "cycle-all.prev"
   }
 }
