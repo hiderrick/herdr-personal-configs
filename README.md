@@ -33,7 +33,7 @@ It copies the layout and its mods, adds the keys (asking before it replaces one 
 git clone https://github.com/AndyWang505/herdr-tokyo-flow
 cd herdr-tokyo-flow
 cp layouts/tokyo-glass.* ~/.config/herdr-app/layouts/
-cp -R mods/tokyo-* ~/.config/herdr-app/mods/
+cp -R mods/* ~/.config/herdr-app/mods/
 ```
 
 Add these to the `"global"` section of `~/.config/herdr-app/keys.json`:
@@ -42,12 +42,14 @@ Add these to the `"global"` section of `~/.config/herdr-app/keys.json`:
 "cmd-p": "mod.open:tokyo-picker",
 "cmd-i": "tokyo-queue.next",
 "cmd-shift-i": "tokyo-queue.back",
-"cmd-shift-f": "tokyo-queue.focus"
+"cmd-shift-f": "tokyo-queue.focus",
+"cmd-]": "cycle-all.next",
+"cmd-[": "cycle-all.prev"
 ```
 
 `cmd-p` replaces Herdr's own picker. Then open **Settings → Look** and click the Tokyo Night Glass picture.
 
-**To switch back,** pick another layout in Settings → Look. To remove it, delete `~/.config/herdr-app/layouts/tokyo-glass.*` and the `tokyo-*` folders in `~/.config/herdr-app/mods/`.
+**To switch back,** pick another layout in Settings → Look. To remove it, delete `~/.config/herdr-app/layouts/tokyo-glass.*` and the `tokyo-*`, `cycle-all` and `my-changes` folders in `~/.config/herdr-app/mods/`.
 
 ## Use it
 
@@ -55,6 +57,7 @@ Add these to the `"global"` section of `~/.config/herdr-app/keys.json`:
 |---|---|
 | `cmd-i` | Go to the next agent that needs you; press again for the next |
 | `cmd-shift-i` | Back to where you were before the first `cmd-i` |
+| `cmd-]` / `cmd-[` | Next / previous tab, across all spaces |
 | `cmd-p` | Go to a tab, space or agent |
 | Hover a space, click the pin | Pin it to the top; click again to unpin |
 | `ctrl-1`, `ctrl-2`… | Show the first, second… space; pinned ones come first |
@@ -103,6 +106,8 @@ A third argument to the script sets the blur: the default 20 keeps shapes, 40 le
 | `tokyo-next-step` | The next step and PR state per branch (`gh`) |
 | `tokyo-picker` | `cmd-p` |
 | `tokyo-toast` | Notifications in the glass style |
+| `cycle-all` | `cmd-]` / `cmd-[` through every tab |
+| `my-changes` | The changes panel (a clone of Herdr's `changes` mod) |
 
 The mods share state through Herdr's shared store: `tokyo.pinned`, `tokyo.focus`, `tokyo.pr` and `tokyo.alerts`. The cards are semi-transparent and the terminals fully transparent over a pre-blurred picture, rather than Herdr's live `window_blur`, whose strength can't be set. [RECIPE.md](RECIPE.md) describes the whole build.
 
